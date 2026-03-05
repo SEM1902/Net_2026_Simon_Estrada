@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Company Dashboard";
+    var data = ViewBag.CompanyData as System.Text.Json.JsonElement?;
+}
+
+<h1 class="page-title">Company Perspective</h1>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="glass-alert fade-in-up">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>@ViewBag.ErrorMessage</span>
+    </div>
+}
+
+@if (data.HasValue)
+{
+    var dict = new Dictionary<string, object>();
+    try
+    {
+        if (data.Value.ValueKind == System.Text.Json.JsonValueKind.Object)
+        {
+            var options = new System.Text.Json.JsonSerializerOptions { MaxDepth = 64 };
+            dict = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, object>>(data.Value.GetRawText(), options);
+        }
+    }
+    catch { /* Ignore parsing errors, we just want to extract what we can safely */ }
+
+    <div class="row g-4 mb-4">
+        <!-- Overview Card -->
+        <div class="col-md-4">
+            <div class="glass-card">
+                <div class="glass-header">
+                    <i class="fa-solid fa-building"></i> Company Overview
+                </div>
+                
+                @if (dict.ContainsKey("companyId"))
+                {
+                    <div class="glass-label">ID</div>
+                    <div class="glass-value">@dict["companyId"]</div>
+                }
+                
+                <ul class="glass-list">
+                    @if (dict.ContainsKey("companyName"))
+                    {
+                        <li><label>Name</label><span>@dict["companyName"]</span></li>
+                    }
+                    @if (dict.ContainsKey("userName"))
+                    {
+                        <li><label>User</label><span><i class="fa-regular fa-user me-2"></i>@dict["userName"]</span></li>
+                    }
+                    @if (dict.ContainsKey("roleId"))
+                    {
+                        <li><label>Role ID</label><span>@dict["roleId"]</span></li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <!-- Status Card -->
+        <div class="col-md-4">
+            <div class="glass-card">
+                <div class="glass-header">
+                    <i class="fa-solid fa-shield-halved"></i> Security & Status
+                </div>
+                <ul class="glass-list horizontal">
+                    @if (dict.ContainsKey("activeStatus") && dict["activeStatus"] != null)
+                    {
+                        var isActive = dict["activeStatus"]?.ToString().ToLower() == "true";
+                        <li>
+                            <label class="mb-0">Global Status</label>
+                            <span class="badge-status @(isActive ? "" : "inactive")">@(isActive ? "ACTIVE" : "INACTIVE")</span>
+                        </li>
+                    }
+                    @if (dict.ContainsKey("activeStatusUser") && dict["activeStatusUser"] != null)
+                    {
+                        var isUserActive = dict["activeStatusUser"]?.ToString().ToLower() == "true";
+                        <li>
+                            <label class="mb-0">User Status</label>
+                            <span class="badge-status @(isUserActive ? "" : "inactive")">@(isUserActive ? "ACTIVE" : "INACTIVE")</span>
+                        </li>
+                    }
+                    @if (dict.ContainsKey("passwordUpdate"))
+                    {
+                        <li><label class="mb-0">Password Requires Update</label><span>@dict["passwordUpdate"]</span></li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <!-- Configuration Card -->
+        <div class="col-md-4">
+            <div class="glass-card">
+                <div class="glass-header">
+                    <i class="fa-solid fa-gear"></i> Preferences
+                </div>
+                <ul class="glass-list">
+                    @if (dict.ContainsKey("shortDateFormat"))
+                    {
+                        <li><label>Date Format</label><span>@dict["shortDateFormat"]</span></li>
+                    }
+                    @if (dict.ContainsKey("shortHourFormat"))
+                    {
+                        <li><label>Time Format</label><span>@dict["shortHourFormat"]</span></li>
+                    }
+                    @if (dict.ContainsKey("expirationDate") && dict["expirationDate"] != null)
+                    {
+                        <li><label>Expiration Date</label><span>@(dict["expirationDate"]?.ToString().Split('T')[0] ?? "N/A")</span></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Raw Data Collapsible for Added Value -->
+    <div class="row">
+        <div class="col-12">
+            <div class="glass-card py-3">
+                <div class="glass-header border-0 mb-0 d-flex justify-content-between cursor-pointer" style="cursor: pointer;" data-bs-toggle="collapse" data-bs-target="#rawDataPanel" aria-expanded="false" aria-controls="rawDataPanel">
+                    <div><i class="fa-solid fa-code"></i> Developer Payload View</div>
+                    <i class="fa-solid fa-chevron-down text-white-50"></i>
+                </div>
+                <div class="collapse mt-3" id="rawDataPanel">
+                    <pre class="bg-dark text-light p-3 rounded-3" style="font-size: 0.85rem; overflow-x: auto; background: rgba(0,0,0,0.5)!important; border: 1px solid rgba(255,255,255,0.1);">@data.Value.ToString()</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else if (ViewBag.ErrorMessage == null)
+{
+    <div class="loader-container">
+        <div class="spinner"></div>
+    </div>
+}

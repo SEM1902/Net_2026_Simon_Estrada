@@ -1,0 +1,199 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #1e1e2f 0%, #151522 100%);
+    color: #e2e8f0;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Moving Background effect */
+body::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(103, 58, 183, 0.15) 0%, transparent 40%),
+                radial-gradient(circle, rgba(33, 150, 243, 0.15) 0%, transparent 40%);
+    background-position: 0 0, 100vw 100vh;
+    animation: bg-move 30s linear infinite;
+    z-index: -1;
+}
+
+@keyframes bg-move {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-10%, -10%) scale(1.1); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+.glass-nav {
+    background: rgba(30, 30, 47, 0.6) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.main-container {
+    animation: fade-in-up 0.8s ease-out forwards;
+}
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass Card styling */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.glass-header {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 12px;
+}
+
+.glass-header i {
+    color: #00e5ff;
+    margin-right: 12px;
+}
+
+.glass-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 10px 0;
+    background: linear-gradient(90deg, #00e5ff, #00b0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.glass-label {
+    font-size: 0.875rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+/* Dynamic List styling inside glass cards */
+.glass-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.glass-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+.glass-list li:last-child {
+    border-bottom: none;
+}
+.glass-list li label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.glass-list li span {
+    font-size: 1rem;
+    color: #f8fafc;
+    font-weight: 500;
+}
+.glass-list.horizontal li {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Error Alert styled to match UI */
+.glass-alert {
+    background: rgba(255, 59, 48, 0.1);
+    border: 1px solid rgba(255, 59, 48, 0.3);
+    color: #ff3b30;
+    padding: 16px;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.glass-alert i {
+    margin-right: 12px;
+    font-size: 1.5rem;
+}
+
+/* Loader */
+.loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    border-top-color: #00e5ff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.badge-status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(40, 167, 69, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(40, 167, 69, 0.4);
+}
+.badge-status.inactive {
+    background: rgba(220, 53, 69, 0.2);
+    color: #f87171;
+    border: 1px solid rgba(220, 53, 69, 0.4);
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(90deg, #fff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
